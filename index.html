@@ -3,7 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Ghost Leg - Random Picker</title>
+    <title>Global Ghost Leg - Premium Random Picker</title>
+    <!-- dom-to-image: renders exact browser layout including fonts and flex -->
+    <script src="https://cdn.jsdelivr.net/npm/dom-to-image-more@3.4.1/dist/dom-to-image-more.min.js"></script>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="A premium, interactive Ghost Leg (Amidakuji) random picker. Set up to 20 participants, customize names and results, and enjoy a smooth path-tracing animation.">
+    <meta name="keywords" content="ghost leg, random picker, amidakuji, ladder game, online tools, decision maker, random generator">
+    <meta name="author" content="Global Ghost Leg">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Global Ghost Leg - Premium Random Picker">
+    <meta property="og:description" content="A premium, interactive Ghost Leg (Amidakuji) random picker. Set up to 20 participants, customize names and results, and enjoy a smooth path-tracing animation.">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Global Ghost Leg - Premium Random Picker">
+    <meta name="twitter:description" content="A premium, interactive Ghost Leg (Amidakuji) random picker. Set up to 20 participants, customize names and results, and enjoy a smooth path-tracing animation.">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Outfit -->
@@ -80,6 +97,30 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M15.83 7a4 4 0 0 0-7.66 0"/></svg>
             </div>
             <h3 class="text-xl font-medium text-gray-400">Set the number of participants to start</h3>
+        </div>
+
+        <!-- Result Modal -->
+        <div id="result-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center animate-fade-in backdrop-blur-sm">
+            <div id="modal-inner" class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl relative">
+                <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+                <div id="capture-area" class="bg-white p-6 w-full">
+                    <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Game Results</h2>
+                    <div id="result-list" class="max-h-[60vh] overflow-y-auto pr-2 pb-2 space-y-3">
+                        <!-- Results will be populated here -->
+                    </div>
+                </div>
+                <div class="mt-8 flex gap-3">
+                    <button id="modal-save-btn" class="flex-1 bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                        Save Image
+                    </button>
+                    <button id="modal-ok-btn" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-xl font-semibold transition-all">
+                        Confirm
+                    </button>
+                </div>
+            </div>
         </div>
     </main>
 
